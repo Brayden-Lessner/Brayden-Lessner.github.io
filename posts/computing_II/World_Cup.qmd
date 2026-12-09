@@ -10,8 +10,9 @@ format: html
 
 **Teammates:**
 
--   [Ally Thomas](link-to-their-ePortfolio)
--   [Ali Garst](link-to-their-ePortfolio)
+-   
+
+-   
 
 **What we built:** We created a website that allow the user to simulate the world cup based on whatever customizations they want. We used historical match data dating back to 1930, team and player data that is updated consistently, and geographical data to perform calculations.
 
