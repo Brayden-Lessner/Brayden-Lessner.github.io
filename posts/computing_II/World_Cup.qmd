@@ -10,7 +10,7 @@ format: html
 
 **Teammates:**
 
--   
+-   [Ally Thomas](https://allygracethomas-cpu.github.io/allygracethomas/posts/ComputingIIFinalProject/)
 
 -   
 
