@@ -1,0 +1,26 @@
+{
+  "index.qmd": {
+    "index.html": "74677365"
+  },
+  "about.qmd": {
+    "about.html": "33441f39"
+  },
+  "posts/post-with-code/index.qmd": {
+    "index.html": "16f64ad2"
+  },
+  "posts/welcome/index.qmd": {
+    "index.html": "baa08e1c"
+  },
+  "Projects.qmd": {
+    "Projects.html": "953405cb"
+  },
+  "resume.qmd": {
+    "resume.html": "e56c425e"
+  },
+  "posts/data_visualization/Index.qmd": {
+    "Index.html": "c2a16777"
+  },
+  "posts/computing_II/World_Cup.qmd": {
+    "World_Cup.html": "a2de6d53"
+  }
+}

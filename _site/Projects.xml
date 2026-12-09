@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Home</title>
+<link>https://your-website-url.example.com/Projects.html</link>
+<atom:link href="https://your-website-url.example.com/Projects.xml" rel="self" type="application/rss+xml"/>
+<description>A blog built with Quarto</description>
+<generator>quarto-1.8.25</generator>
+<lastBuildDate>Tue, 08 Dec 2026 06:00:00 GMT</lastBuildDate>
+<item>
+  <title>World Cup Simulator</title>
+  <dc:creator>Brayden Lessner</dc:creator>
+  <link>https://your-website-url.example.com/posts/computing_II/World_Cup.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="project-summary-skills-used" class="level2">
+<h2 class="anchored" data-anchor-id="project-summary-skills-used">Project Summary &amp; Skills Used</h2>
+<p><strong>Teammates:</strong></p>
+<ul>
+<li><a href="link-to-their-ePortfolio">Ally Thomas</a></li>
+<li><a href="link-to-their-ePortfolio">Ali Garst</a></li>
+</ul>
+<p><strong>What we built:</strong> 2–3 sentences on the system, the data you used (if any), and its purpose.</p>
+<p><strong>Industrial Engineering context:</strong> e.g., scheduling, inventory, queueing, quality control, forecasting.</p>
+<p><strong>Skills practiced:</strong></p>
+<ul>
+<li>Custom Java classes and inheritance</li>
+<li>ArrayLists and file I/O</li>
+<li>Libraries (Tablesaw, SMILE, Vaadin, OpenCSV)</li>
+<li>GitHub workflows and collaboration</li>
+</ul>
+</section>
+<section id="project-development-process" class="level2">
+<h2 class="anchored" data-anchor-id="project-development-process">Project Development Process</h2>
+<ul>
+<li><strong>Original idea/goal:</strong></li>
+<li><strong>How the scope evolved:</strong></li>
+<li><strong>Roadblocks and how we solved them:</strong></li>
+<li><strong>Final result vs.&nbsp;expectations:</strong></li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://your-website-url.example.com/posts/computing_II/images/design-notes.png" class="img-fluid figure-img"></p>
+<figcaption>Early design notes</figcaption>
+</figure>
+</div>
+</section>
+<section id="key-features-or-highlights" class="level2">
+<h2 class="anchored" data-anchor-id="key-features-or-highlights">Key Features or Highlights</h2>
+<section id="feature-name" class="level3">
+<h3 class="anchored" data-anchor-id="feature-name">Feature name</h3>
+<p>What it does and why it matters.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// short code snippet here</span></span></code></pre></div></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://your-website-url.example.com/posts/computing_II/images/screenshot.png" class="img-fluid figure-img"></p>
+<figcaption>Screenshot of the interface</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="reflection" class="level2">
+<h2 class="anchored" data-anchor-id="reflection">Reflection</h2>
+<ul>
+<li>What I learned about OOP, collaboration, and debugging:</li>
+<li>What I’m proud of contributing:</li>
+<li>How I grew as a coder, teammate, and problem-solver:</li>
+<li>What I feel more confident about now:</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://your-website-url.example.com/posts/computing_II/World_Cup.html</guid>
+  <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Data Visualization</title>
+  <dc:creator>Brayden Lessner, Claire Thompson, Luke Butler, Audrey Duncan</dc:creator>
+  <link>https://your-website-url.example.com/posts/data_visualization/Index.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><img src="https://your-website-url.example.com/posts/data_visualization/Intro Group Project/Intro Group Project/Slide1.JPG" class="img-fluid"></p>
+<p><strong>Association of Tennis Professionals Tennis Match Analysis - Data Visualization Project</strong></p>
+<p>For this project, the data set had records of every professional ATP tennis match from 1990 to 2022. Almost every possible statistic was recorded for each match: tournament data, player height, match length, dominant hand, match score, etc.</p>
+<p><strong>Question 1 - How has the average match duration changed from 1991 - 2022?</strong></p>
+<p><img src="https://your-website-url.example.com/posts/data_visualization/Intro Group Project/Intro Group Project/Slide2.JPG" class="img-fluid"></p>
+<p>Interest – We were curious about whether the average duration of the games had changed over time because play styles and players have changed drastically.</p>
+<p>Visual – Started by removing all columns but year and match length and deleting any rows with missing data to remove false information affecting the data. Created a pivot table with each year as a row and the average match length in minutes in the summation section. Copied the data into free rows and created the time series plot using the data to show how the average match length has changed over the years. Modified the color to be visually appealing and removed unnecessary clutter. Added the data points on the line to make it easier to identify points. Added axis titles and then exported the visual to PowerPoint.</p>
+<p><strong>Question 2 - Which court surface produces the highest average number of aces?</strong></p>
+<p><img src="https://your-website-url.example.com/posts/data_visualization/Intro Group Project/Intro Group Project/Slide3.JPG" class="img-fluid"></p>
+<p>Interest – We wanted to know if the type of surface the match was played on affected how often a player was able to ace against their opponent, and if any surface made it easier to do so.</p>
+<p>Visual – Started by removing all columns except for surface type and both winner and loser aces. Deleted all rows with missing information to avoid skewing data. Created a new column with the summation of winner and loser aces titled total aces. Created a pivot table with surface type in rows and average aces in the summation section. Copied the data out of the pivot table and created the bar chart using the free data. Modified the graph by changing the color to be visually appealing and removing unnecessary clutter. Added axis titles and then exported the visual to PowerPoint.</p>
+<p><strong>Question 3 - What is the distribution of winning player heights on the ATP Tour?</strong></p>
+<p><img src="https://your-website-url.example.com/posts/data_visualization/Intro Group Project/Intro Group Project/Slide4.JPG" class="img-fluid"></p>
+<p>Interest – We were unsure if there was any correlation of heights in tennis players. We decided to test if player height gave taller or shorter players any advantage.</p>
+<p>Visual – Started by removing all columns except for winner height and removed all rows with missing information. I then used the winner height column to create a histogram. Used 23 boxes because it showed the shape of the distribution without under or overcategorizing the data. Changed the color to be visually appealing and exported the visual to PowerPoint. Added axis titles in PowerPoint.</p>
+<p><strong>Question 4 - Is there a relationship between player ranking and double faults?</strong></p>
+<p><img src="https://your-website-url.example.com/posts/data_visualization/Intro Group Project/Intro Group Project/Slide5.JPG" class="img-fluid"></p>
+<p>Interest – We wondered if player rank had anything to do with frequency of double faults. Intuitively, it would make sense for higher ranked players to double fault less.</p>
+<p>Visual – Started by removing all data except for winner rank and winner double faults. Removed any rows with missing data to avoid inaccurate representation of data. Created a scatter plot using the data. Modified the graph by adding visually appealing colors and remove any unnecessary clutter. Created good axis titles and exported the visual to PowerPoint.</p>
+
+
+
+ ]]></description>
+  <guid>https://your-website-url.example.com/posts/data_visualization/Index.html</guid>
+  <pubDate>Wed, 29 Apr 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Post With Code</title>
+  <dc:creator>Harlow Malloc</dc:creator>
+  <link>https://your-website-url.example.com/posts/post-with-code/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>This is a post with executable code.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+</div>
+
+
+
+ ]]></description>
+  <category>news</category>
+  <category>code</category>
+  <category>analysis</category>
+  <guid>https://your-website-url.example.com/posts/post-with-code/</guid>
+  <pubDate>Fri, 20 Feb 2026 06:00:00 GMT</pubDate>
+  <media:content url="https://your-website-url.example.com/posts/post-with-code/image.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Welcome To My Blog</title>
+  <dc:creator>Tristan O&#39;Malley</dc:creator>
+  <link>https://your-website-url.example.com/posts/welcome/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>This is the first post in a Quarto blog. Welcome!</p>
+<p><img src="https://your-website-url.example.com/posts/welcome/thumbnail.jpg" class="img-fluid"></p>
+<p>Since this post doesn’t specify an explicit <code>image</code>, the first image in the post will be used in the listing page of posts.</p>
+
+
+
+ ]]></description>
+  <category>news</category>
+  <guid>https://your-website-url.example.com/posts/welcome/</guid>
+  <pubDate>Tue, 17 Feb 2026 06:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

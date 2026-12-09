@@ -1,0 +1,22 @@
+---
+title: "Brayden Lessner"
+image: Profile_picture.JPEG
+about:
+  template: jolla
+  links:
+    - icon: github
+      text: Github
+      href: https://github.com/Brayden-Lessner
+    - icon: inboxes
+      text: Email
+      href: mailto:blessner@uark.edu
+    - icon: linkedin
+      text: LinkedIn
+      href: https://linkedin.com/in/brayden-lessner-93b6ba3b2
+---
+
+Hey, I'm Brayden, and I am enrolled as a student at the University of Arkansas. I am currently
+
+a sophomore pursuing a degree in Industrial Engineering. I am learning how to code in R,
+
+Java, and Python, as well as earning certificates on LinkedIn for Excel.
