@@ -1,0 +1,123 @@
+---
+title: "Who's Working the Dinner Rush? Optimizing Dining Hall Staffing Under No-Shows"
+contents: posts
+author: "Brayden Lessner"
+date: 2026-12-10
+format: html
+---
+
+## Project Summary & Skills Used
+
+**Teammate(s):**
+
+-   Haily Stocksick
+
+**What we built:** We built a mixed-integer optimization model that creates a weekly staffing schedule for 3 dining halls. The schedule covers 45 workers, 3 shifts per day, and 7 days a week. It chooses which workers cover which shifts so that labor cost plus the penalty for under-staffed hours is as low as possible. Along the way it respects worker availability, weekly hour limits, and the requirement that each shift have a shift lead. We then extended the model to handle a real-world problem: workers sometimes skip their shifts.
+
+**Data:** We used real world data from from the University of Arkansas to find hourly wages and normal student availability to generate people using AI. We took data from UCLA dining halls to generate the demand for workers to be scheduled. All data was found and verified online before being used.
+
+**Purpose:** To show how optimization can turn a messy scheduling problem into a low-cost schedule that still covers demand, and to measure how much extra staffing is needed to protect against no-shows.
+
+**Industrial Engineering context:** Workforce scheduling and staffing under uncertainty (a classic Operations Research topic), including integer programming, service-level (chance-constraint-style) staffing, and simulation.
+
+**Skills used and developed:**
+
+-   Formulating a mixed-integer program (binary assignment variables plus continuous shortfall variables)
+-   Implementing and solving the model in Java with Google OR-Tools (SCIP)
+-   Reading and organizing multi-file CSV data with OpenCSV
+-   Modeling uncertainty with the binomial distribution and Monte Carlo simulation
+-   Experimenting with and interpreting model results
+-   Using AI tools to support analysis, with verification (see below)
+
+## Project Development Process
+
+**Original idea:** We were frustrated with wait times at the University of Arkansas dining halls, so we wanted to find a way to minimize operation costs with an updated worker demand.
+
+**How the scope evolved:** Our first model assumed every scheduled worker shows up. We realized that's unrealistic, so we added skip probabilities and tested how the schedule holds up.
+
+**Roadblocks and how we solved them:**
+
+-   Getting the data to line up across 5 CSV files (workers, availability, hourly demand, shifts, lead requirements) and indexing it correctly.
+-   The model's size (45 workers × 3 shifts × 7 days × 3 halls binary variables) and how that affected solve time.
+-   Deciding how to represent uncertainty without making the model too complex.
+
+**Did the final project match expectations?** The final project was as expected. The cost of operating a dining hall when every worker shows up is the best possible solution. Matching demand for a random future costs more than every worker showing up. Ensuring that every shift has the required amount of people regardless of shows has the highest operating cost.
+
+## Key Features or Highlights
+
+### 1. The core scheduling model
+
+The model decides, for each worker $i$, shift $j$, day $k$, and hall $l$, whether to assign them ($x_{ijkl} \in \{0,1\}$). A continuous variable $u_{tkl} \ge 0$ measures how many workers short we are in hour $t$ of day $k$ at hall $l$.
+
+$$
+\min \sum_{i,j,k,l} w_i L_{ij}\, x_{ijkl} \;+\; \sum_{t,k,l} p_{tkl}\, u_{tkl}
+$$
+
+subject to:
+
+-   **Availability:** $x_{ijkl} \le a_{ijk}$
+-   **Max 2 shifts per worker per day:** $\sum_{j,l} x_{ijkl} \le 2$
+-   **Weekly hour cap:** $\sum_{j,k,l} L_{ij}\, x_{ijkl} \le H$
+-   **Shift lead requirement:** $\sum_{i \in \text{Leads}} x_{ijkl} \ge r_{jkl}$
+-   **Hourly demand:** $\sum_{i,j} z_{jt}\, x_{ijkl} + u_{tkl} \ge d_{tkl}$
+-   **One hall per worker per shift per day:** $\sum_{l} x_{ijkl} \le 1$
+
+Here $w_i$ is worker $i$'s hourly wage, $L_{ij}$ is the shift length (it differs for leads and regular members), $z_{jt}=1$ if shift $j$ covers hour $t$, $d_{tkl}$ is the required headcount, and $p_{tkl}$ is the penalty per missing worker-hour.
+
+**Why it matters:** Letting the model leave an hour short (at a penalty) instead of forcing full coverage keeps the problem feasible and lets us see the cost tradeoff between paying for staff and tolerating gaps.
+
+``` java
+// Objective: labor cost (wage x shift length) + shortfall penalties
+double shiftLen = (isLead[i] == 1) ? leadLength[j] : memberLength[j];
+double costCoeff = hourlyWage[i] * shiftLen;
+objective.setCoefficient(x[i][j][k][l], costCoeff);
+```
+
+### 2. Handling no-shows with binomial staffing
+
+In reality, a worker scheduled for an hour might skip. If $s$ people need to show up and each worker skips with probability $q$, we find the smallest number of scheduled workers $n$ such that
+
+$$
+P\big(\text{Binomial}(n,\, 1-q) \ge s\big) \ge 0.95
+$$
+
+We then re-solve the model with this inflated demand.
+
+``` java
+public static int inverseBinomialStaffing(int demand, double skipProb, double confidence) {
+    int scheduled = demand;
+    while (true) {
+        double serviceLevel = probabilityEnoughShow(scheduled, demand, 1.0 - skipProb);
+        if (serviceLevel >= confidence) return scheduled;
+        scheduled++;
+    }
+}
+```
+
+**Why it matters:** This lets us put a price on reliability: how much more does it cost to be 95% confident that enough staff show up?
+
+### 3. Comparing three scenarios
+
+We solved the model three ways and compared total cost:
+
+![](images/clipboard-2519391448.png)
+
+Having nobody skip a shift is the best possible outcome. Accounting for a random future is slightly worse than zero skips. Ensuring every shift's demand is met has the highest cost.
+
+## AI Use
+
+-   Turning real-world data into usable data
+-   Implementing the Stochastic Model
+-   Debugging the java code
+
+## Reflection
+
+**What I learned about modeling:** How a few well-chosen constraints and a penalty variable can turn a real scheduling headache into a solvable model. There are multiple ways to model a stochastic process, so choosing the method thats fits the model best is important.
+
+**What I learned from uncertainty, challenges, and failed attempts:** Ignoring no-shows made the schedule look cheap but fragile. Adding uncertainty changed what "optimal" means.
+
+**What I'm proud of contributing:** I helped generate the initial model and constraints. I also coded the model using Google-OR tools.
+
+**How I grew:** I learned how to model a stochastic process by using a deterministic model. I learned the importance of selecting the right tool to create an integer or mixed integer model to ensure the run-time is feasible.
+
+**What I feel more confident about now:** Creating a complex model from a real-world problem. Model stochastic processes in different ways.
